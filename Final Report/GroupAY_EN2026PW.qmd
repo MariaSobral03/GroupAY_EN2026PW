@@ -1,0 +1,196 @@
+---
+title: 'Practical work: formulate an ecological question and collect the data to answr it'
+subtitle: "Exploring the abundance of herbaceous plants"
+author: "Group AY: Leonor Gavião, Maltide Neves and Maria Sobral"
+date: "`r format(Sys.Date(), '%d %B %Y')`"
+toc: true
+number-sections: true
+colorlinks: true
+format:
+  html: 
+    code-fold: true
+    html-math-method: katex
+    self-contained: true
+  pdf: 
+    geometry: 
+      - top=30mm
+      - left=20mm
+  docx: default
+editor: visual
+csl: mee.csl
+bibliography: ENrefs.bib
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Introduction (3/20)
+
+*This is a template for your work. You can delete the instructions, but nothing else. Instructions are in italic.*
+
+*Do not delete subheadings. If you do, the component associated with each subheading might not be considered in your final grade*
+
+*While you can add below anything you would like as Supplementary material, this component will not be graded. You are assessed by the material up to that section, with each component's weight being visible in front of each header*
+
+*Except any kind of Supplementary material, for which there is no limit but it is not graded, as noted above, **we expect to receive no more than 8 pages as a word docx**, including figures, tables and references*
+
+*Note that you can output the results as a .pdf, .docx or .html. For handing it in we will suggest you output a word file.*
+
+*This section text should be no more than 300 words*
+
+## Some tips
+
+These papers here might provide help and guidance for your task.
+
+- @Baillie2022 - how to start looking at the data
+
+- @Popovic2024 - overarching principles for reliable statistical ecology
+
+- @Zuur2009 - how to explore data before proper analysis
+
+- @Zuur2016 - how to report results from a regression analysis
+
+- @Broman2017 - how to organize data for further analysis
+
+These papers also provide a way for me to show you hot to have automatic references in this report. For that to happen, all the work you cite must be included in the file `ENrefs.bib`, in the bibtext format. This file as well as a formatting file `mee.cls` must be in the same folder as the quarto `.qmd` file. If you do not have a reference manager that handles `.bib` format, this is the time to get one. JABREF <https://www.jabref.org/>is a free reliable option.
+
+## The question (1/20)
+
+*State clearly your research question*
+
+## The data (1/20)
+
+*Provide the file names you handed in*
+
+- the data .xlsx:
+- the metadata .txt:
+- this report compiled as a .pdf (preferred)
+
+The data and all the files, including all the code, used for this project should be hosted in a github repository. This should be created under any user (if one of you has an account,m use it, if not, one of you must create one) and then in a repository named `Group*_EN2026PW.txt` where the "\*" is replaced by your moodle based group name.
+
+*Describe the variables collected, explaining clearly what they are*
+
+- Y response (continuous):
+
+- X1 explanatory (binary):
+
+- X2 explanatory (categorical):
+
+- X3 explanatory (continuous):
+
+*describe in the same format any additional variables you might have collected*
+
+# Methods (3/20)
+
+*Provide clear details of the sampling procedures, in particular how you chose the sampling units you chose and what have you considered to enforce randomization and avoid possible confounding factors*
+
+*This section text should be no more than 300 words*
+
+## Read the data in (1/20)
+
+*read the .xlsx into R*
+
+# Exploratory Data Analysis (4/20)
+
+Para iniciar a análise de dados, averiguámos a distribuição dos nossos dados e se seguiam os pressupostos necessários para, eventualmente, podermos fazer testes paramétricos. Para tal, fizemos o histograma da nossa variável de resposta, a densidade total, e obtivemos um gráfico no qual conseguimos identificar uma distribuição assimétrica com maior peso do lado das abcissas mais baixas, o que indica uma distribuição Gamma. 
+
+Após entendermos que um dos pressupostos dos testes paramétricos tinha sido quebrado, fomos analisar se a Homocedasticidade se verificava através da observação dos gráficos obtidos através do modelo linear dos dados. Uma vez que os nossos gráficos 'Residuals vs Fitted' e 'Scale-location' apresentam um padrão claro, quase linear, sabemos que este pressuposto também é quebrado. Isto significa que, para fazermos testes de hipóteses, teríamos de usar testes não paramétricos (algo que já teríamos de fazer devido à distribuição Gamma). 
+
+```{r}
+library(readxl)
+plantas <- read_excel("C:/Users/mi_sa/Desktop/Uni/Eco Numérica/Trabalho prático/GroupAY_EN2026PW.xlsx")
+
+str(plantas)
+
+hist(plantas$Densidade, main = 'Densidade de vegetação',
+     xlab = 'Densidade', ylab = 'Frequência', col = '#B7E6A7') 
+
+lm_plantas <- lm(Densidade ~ Distância + Luz + Habitat,
+                 data = plantas)
+par(mfrow = c(2,2))
+plot(lm_plantas)
+```
+
+Com isto, seguimos para a análise dos gráficos referentes às nossas variáveis explicativas de forma a entender visualmente como é que elas se relacionam com a variável de resposta. 
+
+Começamos então com o gráfico que demonstra o comportamento da densidade em relação à distância à estrada mais próxima. Neste nós conseguimos perceber que a densidade é maior, e mais variável, quando estamos mais próximos da estrada. 
+
+Em seguida, vamos analisar o gráfico que explica a distribuição das densidades pelos habitats amostrados. É possível ver que o Parque José Gomes Ferreira, aquele com maior presença antropogénica e menor cobertura arbórea, apresenta uma maior mediana, e valores em geral, tendo ainda vários muito elevados. 
+
+Por fim, avaliamos a última variável explicativa, a exposição solar. Neste conseguimos perceber rapidamente que os valores à sombra são mais baixos do que os valores quando existe qualquer presença de sol e, entre 'sol' e 'sol e sombra', parece haver uma maior presença herbáceas quando temos sol e sombra combinados. 
+
+```{r}
+plot(plantas$`Distância`, plantas$Densidade,
+     main = 'Densidade de plantas com a distância à estrada',
+     xlab = 'Distância (m)', ylab = 'Densidade',
+     col = 'pink3', pch = 19)
+
+boxplot(Densidade ~ Habitat, data = plantas,
+        xlab = "Habitat",
+        ylab = "Densidade",
+        main = "Densidade por Habitat",
+        col = "antiquewhite")
+
+boxplot(Densidade ~ Luz, data = plantas,
+        xlab = "Exposição Solar",
+        ylab = "Densidade",
+        main = "Densidade dependendo da Exposição Solar",
+        col = "#ADC062")
+```
+
+Depois de analisarmos os dados, passámos então para os testes de hipóteses, para o qual decidimos utilizar o GLM (generalized linear model) para a distribuição Gamma, uma vez que os nossos dados não seguem os pressupostos para os testes paramétricos e a nossa distribuição aparenta ser uma Gamma.
+
+Após realizar três GLM's, cada um com diferentes combinações de variáveis, com a ajuda do AIC, escolhemos o GLM que utiliza todas as variáveis explicativas devido ao seu valor mais baixo. Neste GLM, vemos que todas as nossas variáveis, de alguma forma, indicam significância.
+
+```{r}
+glmplantas <- glm(Densidade ~ Habitat + Luz + Distância, data = plantas,
+                  family = Gamma(link = 'inverse'))
+summary(glmplantas)
+
+
+glmplantas2 <- glm(Densidade ~ Luz + Distância, data = plantas,
+                   family = Gamma(link = 'inverse'))
+summary(glmplantas2)
+
+
+glmplantas3 <- glm(Densidade ~ Habitat + Distância, data = plantas,
+                   family = Gamma(link = 'inverse'))
+summary(glmplantas3)
+
+AIC(glmplantas, glmplantas2, glmplantas3)
+```
+
+# Discussion (4/20)
+
+*Add any relevant insights and discussion topics here*
+
+*This section text should be no more than 300 words*
+
+## Answering the question (1/20)
+
+*Describe if your data contained relevant information to answer the initial question, what were your conclusions and discuss the results given other references on the topic.*
+
+*This section text should be no more than 200 words*
+
+## If repeating the work (1/20)
+
+*Briefly describe if you repeated the work, what would you do differently? Did new questions arise? What other questions might you try to answer?*
+
+*Keep the text within the maximum 300 words*
+
+# Data collection
+
+![Entrada do Parque José Gomes Ferreira](images/WhatsApp Image 2026-12-05 at 15.16.03 (4).jpeg){width="205"}
+
+![Amostragem no Parque José Gomes Ferreira](images/WhatsApp Image 2026-12-05 at 15.16.04 (7).jpeg){width="216"}
+
+![Parque José Gomes Ferreira](images/WhatsApp Image 2026-12-05 at 15.16.04.jpeg){width="316"}
+
+![Quinta das Conchas e dos Lilases](images/WhatsApp Image 2026-12-05 at 15.16.05 (7).jpeg){width="314"}
+
+![Amostragem na Quinta das Conchas e Lilases](images/WhatsApp Image 2026-12-05 at 15.16.06 (3).jpeg){width="224"}
+
+# References (1/20)
+
+*The cited references will appear here, already formatted using the Methods in Ecology and Evolution format (as per the instructions in the file mee.cls, which you do not need to touch). Use references to frame the problem, to support you research question and or discussing the results.*
