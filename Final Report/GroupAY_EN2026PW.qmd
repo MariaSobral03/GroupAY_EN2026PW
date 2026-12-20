@@ -41,7 +41,8 @@ Como é influenciada a densidade total de plantas herbáceas na presença de pol
 
 - GroupAY_EN2026PW.xlsx:
 - GroupAY_EN2026PW.txt:
-- GroupAY_EN2026PW.pdf
+- GroupAY_EN2026PW.pdf;
+- GroupAY_EN2026PW.docx
 
 Variáveis:
 
