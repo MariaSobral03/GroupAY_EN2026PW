@@ -1,8 +1,8 @@
 ---
-title: 'Practical work: formulate an ecological question and collect the data to answr it'
+title: 'Practical work: formulate an ecological question and collect the data to answer it'
 subtitle: "Exploring the abundance of herbaceous plants"
-author: "Group AY: Leonor Gavião, Maltide Neves and Maria Sobral"
-date: "`r format(Sys.Date(), '%d %B %Y')`"
+author: "Group AY: Leonor Gavião, Matilde Neves and Maria Sobral"
+date: "`r format(Sys.Date(), '%d %m %Y')`"
 toc: true
 number-sections: true
 colorlinks: true
@@ -11,7 +11,7 @@ format:
     code-fold: true
     html-math-method: katex
     self-contained: true
-  pdf: 
+  pdf:
     geometry: 
       - top=30mm
       - left=20mm
@@ -27,82 +27,51 @@ knitr::opts_chunk$set(echo = TRUE)
 
 # Introduction (3/20)
 
-*This is a template for your work. You can delete the instructions, but nothing else. Instructions are in italic.*
+Ao longo deste trabalho tivemos a necessidade de alterar o nosso tema 3 vezes. Nos primeiros dois temas tínhamos modelos de estudo animais, no entanto, não tendo obtido qualquer tipo de resultados, decidimos estudar organismos vegetais, e foi aí que surgiu a nossa ideia final: como é que a densidade de plantas herbáceas é afetada pela poluição.
 
-*Do not delete subheadings. If you do, the component associated with each subheading might not be considered in your final grade*
+Com o aumento da presença de estradas, e a diminuição de áreas verdes, por consequência, surge a questão de como é que as comunidades de plantas herbáceas podem ser afetadas pela poluição proveniente destas alterações. Portanto, achámos relevante perceber o que é que estava a acontecer com este tipo de plantas, nomeadamente em espaços verdes que se encontrassem junto a estradas movimentadas.
 
-*While you can add below anything you would like as Supplementary material, this component will not be graded. You are assessed by the material up to that section, with each component's weight being visible in front of each header*
-
-*Except any kind of Supplementary material, for which there is no limit but it is not graded, as noted above, **we expect to receive no more than 8 pages as a word docx**, including figures, tables and references*
-
-*Note that you can output the results as a .pdf, .docx or .html. For handing it in we will suggest you output a word file.*
-
-*This section text should be no more than 300 words*
-
-## Some tips
-
-These papers here might provide help and guidance for your task.
-
-- @Baillie2022 - how to start looking at the data
-
-- @Popovic2024 - overarching principles for reliable statistical ecology
-
-- @Zuur2009 - how to explore data before proper analysis
-
-- @Zuur2016 - how to report results from a regression analysis
-
-- @Broman2017 - how to organize data for further analysis
-
-These papers also provide a way for me to show you hot to have automatic references in this report. For that to happen, all the work you cite must be included in the file `ENrefs.bib`, in the bibtext format. This file as well as a formatting file `mee.cls` must be in the same folder as the quarto `.qmd` file. If you do not have a reference manager that handles `.bib` format, this is the time to get one. JABREF <https://www.jabref.org/>is a free reliable option.
+Dito isto, o nosso objetivo principal com este projeto é tentar confirmar se a poluição irá de facto afetar de alguma forma a densidade de plantas herbáceas, ou se as suas possíveis variações estão relacionadas com fatores ambientais.
 
 ## The question (1/20)
 
-*State clearly your research question*
+Como é influenciada a densidade total de plantas herbáceas na presença de poluição?
 
 ## The data (1/20)
 
-*Provide the file names you handed in*
+- GroupAY_EN2026PW.xlsx:
+- GroupAY_EN2026PW.txt:
+- GroupAY_EN2026PW.pdf
 
-- the data .xlsx:
-- the metadata .txt:
-- this report compiled as a .pdf (preferred)
+Variáveis:
 
-The data and all the files, including all the code, used for this project should be hosted in a github repository. This should be created under any user (if one of you has an account,m use it, if not, one of you must create one) and then in a repository named `Group*_EN2026PW.txt` where the "\*" is replaced by your moodle based group name.
-
-*Describe the variables collected, explaining clearly what they are*
-
-- Y response (continuous):
-
-- X1 explanatory (binary):
-
-- X2 explanatory (categorical):
-
-- X3 explanatory (continuous):
-
-*describe in the same format any additional variables you might have collected*
+- Y response (continuous): densidade total de plantas herbáceas
+- X1 explanatory (binary): habitat 1 (Quinta das Conchas e dos Lilases) e habitat 2 (Parque José Gomes Ferreira). Sendo o segundo o com movimentação e presença humana mais notórios
+- X2 explanatory (categorical): tipos de exposição solar (Sol, Sol e Sombra, Sombra)
+- X3 explanatory (continuous): distância, em metros, à estrada mais próxima. Para isto, escolhemos quatro intervalos de trinta metros cada (0,00-29,99; 30,00-59,99; 60,00-89,99; 90,00-120,00), nos quais recolhemos 30 amostras por intervalo de forma a garantir uma quantidade proporcional de amostras ao longo do gradiente
 
 # Methods (3/20)
 
-*Provide clear details of the sampling procedures, in particular how you chose the sampling units you chose and what have you considered to enforce randomization and avoid possible confounding factors*
+Enquanto escolhíamos os locais para a recolha de dados tentámos priorizar a praticidade e a fiabilidade dos resultados. Escolhemos então dois locais próximos à FCUL, e com um tamanho considerável, optando pela Quinta das Conchas e dos Lilases e pelo Parque José Gomes Ferreira.
 
-*This section text should be no more than 300 words*
+A recolha foi efetuada ao longo de 4 dias, para minimizar a alteração na vegetação, e fizemos um quadrado de 40x40cm, dentro do qual contámos o número de plantas para efetuar o cálculo da densidade. Para fazer o quadrado, usámos uma fita métrica para medir os lados e unimos 4 varas de madeira com um fio de nylon. Em cada parque recolhemos 60 amostras, divididas em 15 amostras por cada intervalo de 30 metros.
+
+Para garantirmos a viabilidade da nossa variável contínua e para assegurarmos a aleatoriedade das amostras, utilizámos um website capaz de selecionar um número aleatório e outro capaz de selecionar uma direção aleatória. Para a variável categórica, verificámos a orientação do nascer e pôr do sol, para que esta fosse o mais precisa possível.
 
 ## Read the data in (1/20)
 
-*read the .xlsx into R*
+```{r echo=FALSE}
+library(readxl)
+plantas <- read_excel("GroupAY_EN2026PW.xlsx")
+```
 
 # Exploratory Data Analysis (4/20)
 
-Para iniciar a análise de dados, averiguámos a distribuição dos nossos dados e se seguiam os pressupostos necessários para, eventualmente, podermos fazer testes paramétricos. Para tal, fizemos o histograma da nossa variável de resposta, a densidade total, e obtivemos um gráfico no qual conseguimos identificar uma distribuição assimétrica com maior peso do lado das abcissas mais baixas, o que indica uma distribuição Gamma. 
+Para iniciar, averiguámos a distribuição dos nossos dados e se seguiam os pressupostos necessários para os testes paramétricos. Para tal, fizemos o histograma da nossa variável de resposta, a densidade total, e obtivemos um gráfico no qual conseguimos identificar uma distribuição assimétrica com maior peso do lado das abcissas mais baixas, o que indica uma distribuição Gamma. 
 
-Após entendermos que um dos pressupostos dos testes paramétricos tinha sido quebrado, fomos analisar se a Homocedasticidade se verificava através da observação dos gráficos obtidos através do modelo linear dos dados. Uma vez que os nossos gráficos 'Residuals vs Fitted' e 'Scale-location' apresentam um padrão claro, quase linear, sabemos que este pressuposto também é quebrado. Isto significa que, para fazermos testes de hipóteses, teríamos de usar testes não paramétricos (algo que já teríamos de fazer devido à distribuição Gamma). 
+De seguida, fomos analisar se a homocedasticidade se verificava através da observação dos gráficos obtidos pelo modelo linear dos dados. Uma vez que os nossos gráficos 'Residuals vs Fitted' e 'Scale-location' apresentam um padrão claro, quase linear, sabemos que este pressuposto também é quebrado.
 
-```{r}
-library(readxl)
-plantas <- read_excel("C:/Users/mi_sa/Desktop/Uni/Eco Numérica/Trabalho prático/GroupAY_EN2026PW.xlsx")
-
-str(plantas)
-
+```{r echo=FALSE}
 hist(plantas$Densidade, main = 'Densidade de vegetação',
      xlab = 'Densidade', ylab = 'Frequência', col = '#B7E6A7') 
 
@@ -112,15 +81,15 @@ par(mfrow = c(2,2))
 plot(lm_plantas)
 ```
 
-Com isto, seguimos para a análise dos gráficos referentes às nossas variáveis explicativas de forma a entender visualmente como é que elas se relacionam com a variável de resposta. 
+Com isto, seguimos para a análise dos gráficos referentes às nossas variáveis explicativas de forma a entender visualmente como é que elas se relacionam com a variável de resposta. Em primeiro lugar, temos o gráfico que demonstra as densidades em relação à distância à estrada, no qual conseguimos perceber que a densidade é maior, e mais variável, quando estamos mais próximos da estrada.
 
-Começamos então com o gráfico que demonstra o comportamento da densidade em relação à distância à estrada mais próxima. Neste nós conseguimos perceber que a densidade é maior, e mais variável, quando estamos mais próximos da estrada. 
+Em seguida, vemos o gráfico que explica a distribuição das densidades pelos habitats amostrados. É possível ver que o Parque José Gomes Ferreira, aquele com maior presença humana e menor cobertura arbórea, apresenta uma maior mediana e valores em geral.
 
-Em seguida, vamos analisar o gráfico que explica a distribuição das densidades pelos habitats amostrados. É possível ver que o Parque José Gomes Ferreira, aquele com maior presença antropogénica e menor cobertura arbórea, apresenta uma maior mediana, e valores em geral, tendo ainda vários muito elevados. 
+Por fim, avaliamos a última variável explicativa, a exposição solar. Neste conseguimos perceber que os valores à sombra são mais baixos do que aqueles com presença de sol e, entre 'sol' e 'sol e sombra', parece haver uma maior presença de herbáceas quando temos sol e sombra combinados.
 
-Por fim, avaliamos a última variável explicativa, a exposição solar. Neste conseguimos perceber rapidamente que os valores à sombra são mais baixos do que os valores quando existe qualquer presença de sol e, entre 'sol' e 'sol e sombra', parece haver uma maior presença herbáceas quando temos sol e sombra combinados. 
+```{r echo=FALSE}
+par(mfrow = c(1,3))
 
-```{r}
 plot(plantas$`Distância`, plantas$Densidade,
      main = 'Densidade de plantas com a distância à estrada',
      xlab = 'Distância (m)', ylab = 'Densidade',
@@ -139,58 +108,54 @@ boxplot(Densidade ~ Luz, data = plantas,
         col = "#ADC062")
 ```
 
-Depois de analisarmos os dados, passámos então para os testes de hipóteses, para o qual decidimos utilizar o GLM (generalized linear model) para a distribuição Gamma, uma vez que os nossos dados não seguem os pressupostos para os testes paramétricos e a nossa distribuição aparenta ser uma Gamma.
+Depois de analisarmos os dados, e para os confirmar, decidimos utilizar o GLM (generalized linear model) para a distribuição Gamma, uma vez que os nossos dados não seguem os pressupostos para os testes paramétricos. Após realizar o GLM, vemos que todas as nossas variáveis, dependendo do coeficiente, indicam significância.
 
-Após realizar três GLM's, cada um com diferentes combinações de variáveis, com a ajuda do AIC, escolhemos o GLM que utiliza todas as variáveis explicativas devido ao seu valor mais baixo. Neste GLM, vemos que todas as nossas variáveis, de alguma forma, indicam significância.
-
-```{r}
+```{r echo=FALSE}
 glmplantas <- glm(Densidade ~ Habitat + Luz + Distância, data = plantas,
                   family = Gamma(link = 'inverse'))
 summary(glmplantas)
-
-
-glmplantas2 <- glm(Densidade ~ Luz + Distância, data = plantas,
-                   family = Gamma(link = 'inverse'))
-summary(glmplantas2)
-
-
-glmplantas3 <- glm(Densidade ~ Habitat + Distância, data = plantas,
-                   family = Gamma(link = 'inverse'))
-summary(glmplantas3)
-
-AIC(glmplantas, glmplantas2, glmplantas3)
 ```
 
 # Discussion (4/20)
 
-*Add any relevant insights and discussion topics here*
+Ao analisarmos o gráfico da densidade em função da distância à estrada, são visíveis maiores densidades a distâncias menores e uma diminuição destas quando mais distantes. Esta diminuição é explicada pela presença de espécies com maior resistência à poluição que conseguem expandir-se devido à ausência de competidores, algo corroborado quando olhamos para os dados brutos e vemos que, nos primeiros troços da amostragem, encontramos duas espécies a dominar a paisagem. Já no interior dos parques vemos um aumento de espécies com abundâncias semelhantes, porque têm a estabilidade necessária para o seu crescimento e competição pelo espaço.
 
-*This section text should be no more than 300 words*
+Nos gráficos da densidade em função da exposição solar e em função do habitat, observa-se uma resposta da vegetação rasteira à luz. Foi por isso que percebemos a dependência da nossa variável Habitat, uma vez que, no parque mais movimentado, onde esperávamos valores de densidade mais baixos, encontrámos valores mais elevados, provavelmente devido à menor cobertura arbórea. Assim, percebemos que a luz era um fator limitante do crescimento da vegetação rasteira. Na Quinta das Conchas e Lilases, devido à presença de muitos mais locais de sombra, não vemos valores de densidade tão altos.
+
+Ao analisar os resultados do GLM de distribuição Gamma, não rejeitamos a nossa hipótese, visto que as nossas variáveis tiveram p-values de 0.05 na distância e presença de sombra, e de 0.001 no habitat da Quinta das Conchas e Lilases, indicando assim alterações significativas.
 
 ## Answering the question (1/20)
 
-*Describe if your data contained relevant information to answer the initial question, what were your conclusions and discuss the results given other references on the topic.*
+Ao interpretar o resultado do GLM de distribuição Gamma, vemos que todas as variáveis explicativas parecem influenciar a densidade de plantas herbáceas. A variável explicativa com mais peso na densidade é o Habitat, o que era expectável, visto que em diferentes áreas, mesmo que próximas, é inevitável que prosperem diferentes espécies.
 
-*This section text should be no more than 200 words*
+A presença ou ausência de luz solar é também um fator determinante no crescimento vegetal. Existem plantas mais tolerantes à sombra e outras mais tolerantes à luz solar direta, daí a diferença da dispersão entre estas áreas.
+
+Por fim, e para responder à nossa pergunta, a distância à estrada, mostrou-se tão importante para a determinação da densidade vegetal como a presença de luz solar. Existem plantas que são mais tolerantes aos poluentes de origem antropogénica, que estão destinadas a prosperar onde plantas mais frágeis não conseguem.
 
 ## If repeating the work (1/20)
 
-*Briefly describe if you repeated the work, what would you do differently? Did new questions arise? What other questions might you try to answer?*
+Se repetíssemos o nosso estudo, nós mudaríamos alguns fatores experimentais. Em primeiro lugar, mudaríamos um dos locais de recolha de dados, visto que escolhemos dois habitats relativamente próximos e em áreas extremamente urbanizadas, e a ausência de um habitat mais natural como referência pode ter causado uma diluição do efeito.
 
-*Keep the text within the maximum 300 words*
+Em segundo lugar, teríamos criado um método de amostragem preciso e rigoroso, visto que uma das nossas maiores dificuldades foi a forma como contámos indivíduos dentro de cada área de amostragem, devido ao tamanho diminuto dos mesmos.
+
+Em terceiro lugar, teríamos dividido a nossa área de estudo em transectos definidos por pontos de referência facilmente reconhecíveis, de forma a facilitar a determinação da nossa posição em relação à distância zero. A distâncias maiores, estivemos dependentes de dados de satélite, como o Google Earth, que não são muito precisos. Isto pode ter levado a amostragens em que a distância não é a que consta nos registos.
+
+Por último, poderíamos ter feito um estudo prévio para determinar e estratificar os tipos de solos presentes em ambos os parques, de forma a realizar amostras em igual número por substrato, bem como tentar entender como e quando é feito o uso de herbicidas na área. Desta forma, seria possível minimizar o fator de confusão do tipo de solo.
 
 # Data collection
 
-![Entrada do Parque José Gomes Ferreira](images/WhatsApp Image 2026-12-05 at 15.16.03 (4).jpeg){width="205"}
+![Parque José Gomes Ferreira](WhatsApp Image 2026-12-05 at 15.16.03 (2).jpeg){width="266"}
 
-![Amostragem no Parque José Gomes Ferreira](images/WhatsApp Image 2026-12-05 at 15.16.04 (7).jpeg){width="216"}
+![Amostragem no Parque José Gomes Ferreira](WhatsApp Image 2026-12-20 at 21.05.33.jpeg){width="241"}
 
-![Parque José Gomes Ferreira](images/WhatsApp Image 2026-12-05 at 15.16.04.jpeg){width="316"}
+![Amostragem na Quinta das Conchas e dos Lilases](WhatsApp%20Image%202026-12-05%20at%2015.16.04%20(7).jpeg){width="177"}
 
-![Quinta das Conchas e dos Lilases](images/WhatsApp Image 2026-12-05 at 15.16.05 (7).jpeg){width="314"}
-
-![Amostragem na Quinta das Conchas e Lilases](images/WhatsApp Image 2026-12-05 at 15.16.06 (3).jpeg){width="224"}
+![Quinta das Conchas e dos Lilases](WhatsApp%20Image%202026-12-05%20at%2015.16.05%20(7).jpeg){width="280"}
 
 # References (1/20)
 
-*The cited references will appear here, already formatted using the Methods in Ecology and Evolution format (as per the instructions in the file mee.cls, which you do not need to touch). Use references to frame the problem, to support you research question and or discussing the results.*
+- @RojasBotero2023 - a urbanização afeta a diversidade de plantas
+
+- @Marcantonio2013 - a riqueza e equitabilidade de espécies não é afetada da mesma forma na proximidade de estradas
+
+- @Furtado2026 - a importância do estudo da estrutura vegetal na proximidade de estradas
